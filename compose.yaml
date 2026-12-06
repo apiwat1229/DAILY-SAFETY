@@ -15,9 +15,9 @@ services:
       APP_TIME_ZONE: Asia/Bangkok
     volumes:
       - daily-safety-data:/app/data
+    # No fixed address: the proxy finds this container by its name (a fixed one lost the race at boot, 2026-12-05).
     networks:
-      proxy:
-        ipv4_address: 172.20.0.4
+      - proxy
     healthcheck:
       test:
         - CMD
